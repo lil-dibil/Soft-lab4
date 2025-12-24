@@ -50,6 +50,13 @@ class Cart:
         product["stock"] -= qty
         print(f"{product['name']} ({qty} шт.) добавлен(ы) в корзину.")
 
+    def calculate_total(self):
+        """Подсчёт общей стоимости корзины."""
+        return sum(
+            item["product"]["price"] * item["quantity"]
+            for item in self.items
+        )
+
     def view_cart(self):
         """Показывает содержимое корзины."""
         if not self.items:
@@ -57,12 +64,7 @@ class Cart:
             return
 
         print("\n=== ВАША КОРЗИНА ===")
-        total = 0
-        for i, item in enumerate(self.items, 1):
-            product = item["product"]
-            subtotal = product["price"] * item["quantity"]
-            total += subtotal
-            print(f"{i}. {product['name']} — {product['price']} руб. x {item['quantity']} = {subtotal} руб.")
+        total = self.calculate_total()
         print(f"----------------------\nИтого: {total} руб.\n")
 
     def remove_from_cart(self):

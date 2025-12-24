@@ -1,16 +1,5 @@
 # main.py
 # Точка входа — консольное меню для информационной системы "Цветочный магазин"
-"""
-Примечание:
-    В рамках лабораторной работы №3 я планирую сделать перенос системы с консольного приложения на веб-интерфейс.
-    Для реализации будет использоваться фреймворк Flask или аналогичный инструмент.
-"""
-
-# Это тестовое изменение для ветки dev
-
-# Это ещё одно тестовое изменение для ветки div
-
-# TODO: Финальное тестовое изменение для push из 5 задания!
 
 from catalog import show_catalog
 from cart import Cart
@@ -19,7 +8,7 @@ from user import login_user
 from database import Database
 
 
-def main():
+def show_menu():
     db = Database()
     cart = Cart(db)
 
@@ -50,7 +39,8 @@ def main():
             cart.remove_from_cart()
             print("========================")
         elif choice == "5":
-            create_order(user, cart, db)
+            context = {"user": user, "cart": cart, "db": db}
+            create_order(context)
             print("========================")
         elif choice == "6":
             print("Спасибо за использование системы! До свидания.")
@@ -60,4 +50,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    show_menu()

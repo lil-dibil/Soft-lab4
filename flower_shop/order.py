@@ -1,8 +1,10 @@
 # order.py
 # Оформление заказа для системы "Цветочный магазин"
 
-# Это тестовое изменение для ветки dev
-def create_order(user, cart, db):
+def create_order(context):
+    user = context["user"]
+    cart = context["cart"]
+    db = context["db"]
     """Создание заказа на основе содержимого корзины."""
     if not cart.items:
         print("\nВаша корзина пуста. Добавьте товары перед оформлением заказа.")
@@ -11,7 +13,7 @@ def create_order(user, cart, db):
     name = user.get("name", "Неизвестный клиент")
 
     # Подсчёт суммы с учётом количества
-    total = sum(item["product"]["price"] * item["quantity"] for item in cart.items)
+    total = cart.calculate_total()
 
     # Формируем данные заказа
     order_data = {

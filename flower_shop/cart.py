@@ -3,8 +3,14 @@
 
 class Cart:
     def __init__(self, db):
-        self.items = []      # Список словарей: {"product": {...}, "quantity": n}
-        self.db = db         # Ссылка на базу данных
+        self.items = []  # Список словарей: {"product": {...}, "quantity": n}
+        self.db = db  # Ссылка на базу данных
+
+    def find_item(self, product_name):
+        for item in self.items:
+            if item["product"]["name"].lower() == product_name.lower():
+                return item
+        return None
 
     def add_to_cart(self):
         """Добавляет товар в корзину по номеру из каталога."""
@@ -32,18 +38,14 @@ class Cart:
             print("Ошибка: Введите корректное число.")
             return
 
-        if qty <= 0:
-            print("️Ошибка: Количество должно быть больше нуля.")
-            return
-        if qty > product["stock"]:
-            print(f"Недостаточно товара на складе. В наличии: {product['stock']} шт.")
+        if qty <= 0 or qty > product["stock"]:
+            print("Ошибка: Введено недопустимое количество товара.")
             return
 
         # Проверяем, есть ли этот товар уже в корзине
-        for item in self.items:
-            if item["product"]["name"].lower() == product["name"].lower():
-                item["quantity"] += qty
-                break
+        item = self.find_item(product["name"])
+        if item:
+            item["quantity"] += qty
         else:
             self.items.append({"product": product, "quantity": qty})
 

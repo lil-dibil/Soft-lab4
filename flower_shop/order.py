@@ -6,7 +6,7 @@ def create_order(context):
     cart = context["cart"]
     db = context["db"]
     """Создание заказа на основе содержимого корзины."""
-    if not cart.items:
+    if not cart._items:
         print("\nВаша корзина пуста. Добавьте товары перед оформлением заказа.")
         return
 
@@ -24,7 +24,7 @@ def create_order(context):
                 "quantity": item["quantity"],
                 "price": item["product"]["price"]
             }
-            for item in cart.items
+            for item in cart._items
         ],
         "total": total
     }
@@ -40,4 +40,4 @@ def create_order(context):
     print(f"Итого к оплате: {total} руб.\n")
 
     # После оформления очищаем корзину
-    cart.items.clear()
+    cart._items.clear()
